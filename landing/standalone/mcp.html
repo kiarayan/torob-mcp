@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اتصال · Torob MCP</title>
+<link rel="canonical" href="https://torob-mcp.mmdju3.workers.dev/mcp">
+<meta name="robots" content="noindex, follow">
+<meta name="keywords" content="ترب MCP, Torob MCP, MCP سرور ترب, اتصال ترب به هوش مصنوعی, قیمت ترب">
+<meta property="og:locale" content="fa_IR">
+<meta name="og:locale:alternate" content="en_US">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Torob MCP">
+<link rel="manifest" href='data:application/manifest+json,%7B%22name%22%3A%22Torob%20MCP%22%2C%22short_name%22%3A%22Torob%20MCP%22%2C%22display%22%3A%22standalone%22%2C%22dir%22%3A%22rtl%22%2C%22lang%22%3A%22fa%22%2C%22start_url%22%3A%22.%22%2C%22background_color%22%3A%22%23f6f6f8%22%2C%22theme_color%22%3A%22%23e5122e%22%7D'>
+<meta name="description" content="نقطهٔ پایانی MCP ترب — یک URL برای اتصال دستیار هوشمند، بدون کلید و بدون لاگین.">
+<meta name="theme-color" id="tcm" content="#f6f6f8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Torob MCP">
+<meta property="og:title" content="اتصال به Torob MCP">
+<meta property="og:description" content="این آدرس مخصوص اتصال دستیار هوشمند است، نه مرورگر.">
+<meta property="og:url" content="https://torob-mcp.mmdju3.workers.dev/mcp">
+<meta property="og:image" content="https://torob-mcp.mmdju3.workers.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="اتصال به Torob MCP">
+<meta name="twitter:image" content="https://torob-mcp.mmdju3.workers.dev/og.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23e5122e'/%3E%3Cpath d='M17 23h30M32 23v22' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="./og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: "Doran"; font-style: normal; font-weight: 400; font-display: swap;
+    src: url("./doran-400.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Doran"; font-style: normal; font-weight: 500; font-display: swap;
+    src: url("./doran-500.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Doran"; font-style: normal; font-weight: 700; font-display: swap;
+    src: url("./doran-700.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Doran"; font-style: normal; font-weight: 800; font-display: swap;
+    src: url("./doran-800.woff2") format("woff2");
+  }
+
+  :root {
+    --brand: #e5122e;
+    --brand-2: #ff4d63;
+    --brand-3: #9e0d20;
+    --ink: #12121a;
+    --muted: #61616e;
+    --faint: #8c8c99;
+    --bg: #f5f5f8;
+    --card: rgba(255, 255, 255, .82);
+    --card-solid: #ffffff;
+    --line: rgba(18, 18, 26, .08);
+    --line-strong: rgba(18, 18, 26, .14);
+    --shadow-sm: 0 1px 2px rgba(18, 18, 26, .05), 0 4px 14px rgba(18, 18, 26, .05);
+    --shadow-lg: 0 8px 24px rgba(18, 18, 26, .09), 0 40px 90px rgba(18, 18, 26, .16);
+    --grid: rgba(18, 18, 26, .055);
+    --code-bg: #131320;
+    --font: "Doran", "Vazirmatn", system-ui, -apple-system, sans-serif;
+    --font-latin: "Outfit", "Doran", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    color-scheme: light;
+  }
+  html[data-theme="dark"] {
+    --ink: #f4f4f7;
+    --muted: #a5a5b4;
+    --faint: #7c7c8c;
+    --bg: #08080d;
+    --card: rgba(22, 22, 31, .72);
+    --card-solid: #14141d;
+    --line: rgba(255, 255, 255, .09);
+    --line-strong: rgba(255, 255, 255, .16);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .5), 0 4px 16px rgba(0, 0, 0, .35);
+    --shadow-lg: 0 10px 30px rgba(0, 0, 0, .55), 0 50px 110px rgba(0, 0, 0, .6);
+    --grid: rgba(255, 255, 255, .06);
+    --code-bg: #0b0b12;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 26px 18px;
+    font-family: var(--font); background: var(--bg); color: var(--ink);
+    line-height: 1.9; overflow-x: hidden;
+    transition: background-color .35s ease, color .35s ease;
+  }
+  .aurora { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  .aurora i { position: absolute; display: block; border-radius: 50%; filter: blur(70px); opacity: .5; }
+  html[data-theme="dark"] .aurora i { opacity: .4; }
+  .aurora .a1 { width: 560px; height: 560px; top: -220px; right: -120px; background: radial-gradient(circle, rgba(255, 77, 99, .5), transparent 68%); animation: drift 26s ease-in-out infinite; }
+  .aurora .a2 { width: 520px; height: 520px; bottom: -240px; left: -160px; background: radial-gradient(circle, rgba(255, 176, 32, .28), transparent 70%); animation: drift 32s ease-in-out infinite reverse; }
+  @keyframes drift { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(-36px, 46px, 0) scale(1.12); } }
+  .page-grid {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 10%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 10%, transparent 78%);
+  }
+  main {
+    position: relative; z-index: 1; width: 100%; max-width: 600px; text-align: center;
+    padding: 34px 26px 30px; border-radius: 26px;
+    background: var(--card); border: 1px solid var(--line);
+    -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%);
+    box-shadow: var(--shadow-lg);
+    opacity: 0; transform: translateY(14px); animation: rise .7s cubic-bezier(.2,.7,.3,1) .05s forwards;
+  }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  .topbar { display: flex; justify-content: center; margin-bottom: 18px; }
+  .icon-btn {
+    width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line);
+    background: transparent; color: var(--muted); cursor: pointer; display: grid; place-items: center;
+    transition: .2s;
+  }
+  .icon-btn:hover { color: var(--ink); border-color: var(--line-strong); transform: translateY(-1px); }
+  .icon-btn svg { width: 16px; height: 16px; fill: currentColor; }
+  .mark {
+    width: 56px; height: 56px; border-radius: 18px; margin: 0 auto 16px;
+    background: linear-gradient(140deg, var(--brand-2), var(--brand) 45%, var(--brand-3));
+    display: grid; place-items: center; color: #fff;
+    box-shadow: 0 12px 30px rgba(229, 18, 46, .38), inset 0 1px 0 rgba(255, 255, 255, .35);
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(2deg); } }
+  .mark svg { width: 26px; height: 26px; }
+  h1 {
+    font-family: var(--font-latin); font-size: 30px; font-weight: 800; margin: 0 0 4px;
+    letter-spacing: -.02em; direction: ltr;
+  }
+  h1 b { color: var(--brand); }
+  .sub { font-size: 14px; color: var(--muted); margin: 0 0 22px; }
+  .sub b { color: var(--ink); }
+  .endpoint {
+    display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px;
+    background: var(--code-bg); border: 1px solid rgba(255, 255, 255, .09); margin-bottom: 14px;
+  }
+  .endpoint .dot { width: 7px; height: 7px; border-radius: 50%; background: #12b981; flex: none; box-shadow: 0 0 8px #12b981; }
+  .endpoint code {
+    font-family: var(--font-mono); font-size: 12px; color: #fff; direction: ltr;
+    flex: 1; overflow: auto; white-space: nowrap; text-align: left;
+  }
+  .endpoint button {
+    font-family: var(--font); font-size: 11.5px; font-weight: 600; color: #fff; cursor: pointer;
+    background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: 9px; padding: 5px 13px; transition: .2s; white-space: nowrap;
+  }
+  .endpoint button:hover { background: rgba(255, 255, 255, .18); }
+  .endpoint button.ok { background: rgba(18, 185, 129, .22); border-color: rgba(18, 185, 129, .4); color: #8ce99a; }
+  .steps { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-bottom: 20px; }
+  .steps span {
+    font-size: 11.5px; font-weight: 500; color: var(--muted);
+    background: var(--card-solid); border: 1px solid var(--line);
+    border-radius: 999px; padding: 5px 13px; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .steps span i {
+    width: 16px; height: 16px; border-radius: 5px; background: rgba(229, 18, 46, .1);
+    color: var(--brand); display: grid; place-items: center; font-size: 9px; font-style: normal; font-weight: 800;
+    font-family: var(--font-latin);
+  }
+  .links { display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; margin-top: 4px; }
+  .links a {
+    display: inline-flex; align-items: center; gap: 7px; height: 42px; padding: 0 20px;
+    border-radius: 999px; font-size: 13px; font-weight: 700; text-decoration: none;
+    border: 1px solid var(--line-strong); color: var(--ink); background: var(--card-solid);
+    box-shadow: var(--shadow-sm); transition: transform .2s, box-shadow .2s;
+  }
+  .links a:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .links a.primary {
+    color: #fff; border-color: transparent;
+    background: linear-gradient(135deg, var(--brand-2), var(--brand) 55%, var(--brand-3));
+    box-shadow: 0 10px 26px rgba(229, 18, 46, .32), inset 0 1px 0 rgba(255, 255, 255, .28);
+  }
+  .links a svg { width: 15px; height: 15px; fill: currentColor; }
+  .note { font-size: 11px; color: var(--faint); margin: 18px 0 0; line-height: 1.9; }
+  .note a { color: inherit; }
+  .ver { font-family: var(--font-mono); font-size: 10.5px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; direction: ltr; display: inline-block; margin-top: 10px; color: var(--faint); }
+  @media (max-width: 480px) {
+    main { padding: 26px 18px 22px; border-radius: 22px; }
+    h1 { font-size: 24px; }
+    .links a { height: 39px; padding: 0 16px; font-size: 12.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+    main { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i></div>
+<div class="page-grid" aria-hidden="true"></div>
+<main>
+  <div class="topbar">
+    <button id="themeB" class="icon-btn" type="button" aria-label="تغییر تم روشن و تیره" title="تغییر تم">
+      <svg id="themeI" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+  <div class="mark" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M5 8h14M12 8v11" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+  </div>
+  <h1>Torob <b>MCP</b></h1>
+  <p class="sub">این آدرس مخصوص <b>اتصال دستیار هوشمند</b> است، نه مرورگر.<br>یک URL، بدون کلید، بدون لاگین.</p>
+
+  <div class="endpoint">
+    <span class="dot" aria-hidden="true"></span>
+    <code id="mcpUrl">https://torob-mcp.mmdju3.workers.dev/mcp</code>
+    <button id="mcpCopy" type="button"><span id="mcpCopyT">کپی</span></button>
+  </div>
+
+  <div class="steps">
+    <span><i>1</i> آدرس را کپی کن</span>
+    <span><i>2</i> در کلاینت MCP بگذار</span>
+    <span><i>3</i> بدون کلید وصل شو</span>
+  </div>
+
+  <div class="links">
+    <a class="primary" id="backHome" href="https://torob-mcp.mmdju3.workers.dev/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4-8 8 1.4 1.4L11 7.8V20h2V7.8l5.6 5.6L20 12z"/></svg>
+      بازگشت به صفحهٔ اصلی
+    </a>
+    <a href="https://github.com/mmdju/torob-mcp" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      گیت‌هاب
+    </a>
+  </div>
+
+  <p class="note">
+    نسخهٔ میزبانی‌شده یک نسخهٔ تستی سریع است: حداکثر ۲۰ فراخوانی در دقیقه برای هر IP.<br>
+    نسخهٔ محلی بدون محدودیت: <span class="mono" style="font-family:var(--font-mono);direction:ltr;display:inline-block">npx -y github:mmdju/torob-mcp</span>
+  </p>
+  <span class="ver" id="verPill">v—</span>
+</main>
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var KEY = "torob-mcp-theme";
+  var meta = document.getElementById("tcm");
+  var sun = '<path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0-14a1 1 0 0 1 1 1v1.5a1 1 0 0 1-2 0V4a1 1 0 0 1 1-1Zm0 16a1 1 0 0 1 1 1v1.5a1 1 0 0 1-2 0V20a1 1 0 0 1 1-1ZM4 4a1 1 0 0 1 1.4 0L6.5 5.1A1 1 0 0 1 5.1 6.5L4 5.4A1 1 0 0 1 4 4Zm13.5 13.5a1 1 0 0 1 1.4 0l1.1 1.1a1 1 0 0 1-1.4 1.4l-1.1-1.1a1 1 0 0 1 0-1.4ZM20 4a1 1 0 0 1 0 1.4L18.9 6.5a1 1 0 0 1-1.4-1.4L18.6 4A1 1 0 0 1 20 4ZM6.5 17.5a1 1 0 0 1 0 1.4L5.4 20A1 1 0 0 1 4 18.6l1.1-1.1a1 1 0 0 1 1.4 0ZM3 12a1 1 0 0 1 1-1h1.5a1 1 0 0 1 0 2H4a1 1 0 0 1-1-1Zm16 0a1 1 0 0 1 1-1h1.5a1 1 0 0 1 0 2H20a1 1 0 0 1-1-1Z"/>';
+  var moon = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+  var themeI = document.getElementById("themeI");
+  var themeB = document.getElementById("themeB");
+  function apply(theme, remember) {
+    root.setAttribute("data-theme", theme);
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#08080d" : "#f6f6f8");
+    if (themeI) themeI.innerHTML = theme === "dark" ? sun : moon;
+    if (remember) { try { localStorage.setItem(KEY, theme); } catch (e) {} }
+  }
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  apply(saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"), false);
+  if (themeB) themeB.addEventListener("click", function () {
+    apply(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true);
+  });
+
+  var copyBtn = document.getElementById("mcpCopy");
+  var copyT = document.getElementById("mcpCopyT");
+  var urlEl = document.getElementById("mcpUrl");
+  var URL_TEXT = "https://torob-mcp.mmdju3.workers.dev/mcp";
+  function done(ok) {
+    if (!copyT) return;
+    var back = copyT.textContent;
+    copyT.textContent = ok ? "کپی شد" : "کپی کن";
+    if (copyBtn) copyBtn.classList.add("ok");
+    setTimeout(function () { copyT.textContent = back; if (copyBtn) copyBtn.classList.remove("ok"); }, 1500);
+  }
+  if (copyBtn) copyBtn.addEventListener("click", function () {
+    var text = urlEl ? urlEl.textContent.trim() : URL_TEXT;
+    if (!text) text = URL_TEXT;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+      return;
+    }
+    var i = document.createElement("input");
+    i.value = text; document.body.appendChild(i); i.select();
+    try { document.execCommand("copy"); done(true); } catch (e) { done(false); }
+    document.body.removeChild(i);
+  });
+
+  var pill = document.getElementById("verPill");
+  fetch("https://torob-mcp.mmdju3.workers.dev/health", { cache: "no-store" })
+    .then(function (r) { return r.json(); })
+    .then(function (j) { if (pill && j && j.version) pill.textContent = "v" + j.version; })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>
